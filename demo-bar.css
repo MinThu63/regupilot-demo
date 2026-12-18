@@ -1,0 +1,51 @@
+/* Demo has no login: never show the sign-in screen or the Logout button. */
+#loginOverlay, #logoutBtn { display: none !important; }
+.demo-bar {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+  z-index: 2000; display: flex; align-items: center; gap: 10px;
+  max-width: calc(100vw - 24px); padding: 8px 10px 8px 14px;
+  background: rgba(17, 24, 39, 0.92); color: #f9fafb; border-radius: 999px;
+  font-size: 13px; line-height: 1.3; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px); animation: demo-bar-in 0.5s ease-out;
+}
+.demo-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex: none;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); animation: demo-pulse 2s infinite; }
+.demo-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-reset { border: 1px solid rgba(255, 255, 255, 0.35); background: transparent; color: #fff;
+  border-radius: 999px; padding: 3px 10px; font-size: 12px; flex: none; }
+.demo-reset:hover { background: rgba(255, 255, 255, 0.12); }
+.demo-hide { border: 0; background: transparent; color: #cbd5e1; font-size: 18px; line-height: 1; padding: 0 4px; flex: none; }
+.demo-bar-min { padding: 8px; cursor: pointer; }
+.demo-bar-min > :not(.demo-dot) { display: none; }
+@keyframes demo-bar-in { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes demo-pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); } 70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
+@media (max-width: 640px) {
+  .demo-bar { left: 10px; right: 10px; bottom: 10px; transform: none; max-width: none;
+    border-radius: 14px; font-size: 12px; animation: none; }
+  .demo-text { white-space: normal; }
+  .demo-bar-min { left: auto; }
+}
+
+/* Phones and small tablets: the sidebar becomes a slide-in menu, opened with the header's Menu button. */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed !important; top: 0; left: 0; bottom: 0; z-index: 1600;
+    width: 250px !important; min-height: 100vh; max-height: 100vh; margin-left: 0;
+    transform: translateX(-105%); transition: transform 0.25s ease-out; box-shadow: 4px 0 24px rgba(0,0,0,0.3);
+  }
+  .sidebar.mobile-open { transform: none; }
+  .sidebar.collapsed { width: 250px !important; overflow-y: auto; }
+  .sidebar .nav-link { text-align: left !important; padding: 10px 16px !important; }
+  .sidebar .nav-link svg { margin-right: 8px !important; }
+  .sidebar .nav-link span, .sidebar .nav-badge, .sidebar .p-3 small { display: revert !important; }
+  .demo-backdrop { position: fixed; inset: 0; z-index: 1550; background: rgba(0,0,0,0.45); display: none; }
+  .demo-backdrop.show { display: block; }
+}
+
+/* Wide tables scroll sideways inside their card instead of being cut off on narrow screens. */
+*:has(> table.table) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 768px) {
+  .flex-grow-1.p-4 { padding: 12px !important; }
+  .table { font-size: 0.85rem; }
+  .flex-grow-1.p-4 { padding-bottom: 90px !important; } /* room above the demo bar */
+}
